@@ -391,6 +391,10 @@
               "M00_AXI"
             ],
             "bd_attributes": {
+              "BRIDGES": {
+                "value": "M00_AXI",
+                "value_src": "auto"
+              },
               "TYPE": {
                 "value": "interior",
                 "value_src": "default"
@@ -709,7 +713,8 @@
       "xlconstant_0_dout": {
         "ports": [
           "xlconstant_0/dout",
-          "kaem_gen_wrapper_0/sim_finish"
+          "kaem_gen_wrapper_0/sim_finish",
+          "blk_mem_gen_0/wea"
         ]
       }
     },

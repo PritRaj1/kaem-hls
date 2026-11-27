@@ -133,7 +133,7 @@ def save_frame(data: bytes, out_png: Path) -> np.ndarray:
         float(x.mean()),
     )
 
-    img = x.reshape(HEIGHT, WIDTH, CHANNELS)
+    img = x.reshape(CHANNELS, HEIGHT, WIDTH).transpose(1, 2, 0)
     img = np.clip((img + 1.0) / 2.0, 0.0, 1.0)
 
     print("shape", img.shape)
@@ -171,10 +171,8 @@ def main() -> None:
         if hasattr(np, "default_rng")
         else np.random.default_rng(args.seed)
     )
-    if args.u_const is not None:
-        u = np.full(P, float(args.u_const), dtype=np.float64)
-    else:
-        u = rng.random(P, dtype=np.float64)
+
+    u = rng.random(P, dtype=np.float64)
     u_q15 = float_to_q15(u)
     print("u_q15[:8]", u_q15[:8].tolist())
 

@@ -37,9 +37,11 @@ def dump(m: ModelWrapper, title: str) -> None:
     for n in m.graph.node:
         try:
             inst = getCustomOp(n)
+
         except KeyError:
             print(f"  {n.op_type:36s} {n.name:28s}")
             continue
+
         bits = {k: inst.get_nodeattr(k) for k in ATTR_KEYS if k in inst.get_nodeattr_types()}
         print(f"  {n.op_type:36s} {n.name:28s} {bits}")
 

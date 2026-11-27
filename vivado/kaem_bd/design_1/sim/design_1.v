@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-//Date        : Sat Nov 14 23:37:01 2026
+//Date        : Wed Nov 25 18:53:56 2026
 //Host        : archangel running 64-bit Ubuntu 26.04.1 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -160,7 +160,7 @@ module design_1
         .dina({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b0,1'b0}),
         .douta(blk_mem_gen_0_douta),
         .ena(sampler_top_0_lut_ce0),
-        .wea(1'b0));
+        .wea(xlconstant_0_dout));
   design_1_clk_wiz_0 clk_wiz
        (.clk_in1(clk_50MHz),
         .clk_out1(clk_wiz_clk_out1),
