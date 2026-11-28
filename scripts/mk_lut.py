@@ -143,6 +143,7 @@ def main() -> None:
     if args.alpha is not None:
         if not args.alpha.is_file():
             raise SystemExit(f"alpha not found: {args.alpha}")
+
         alpha = np.load(args.alpha).astype(np.float32, copy=False)
         if alpha.shape != (Q, P):
             raise SystemExit(f"alpha shape {alpha.shape} != {(Q, P)}")
