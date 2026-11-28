@@ -1,16 +1,11 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import numpy as np
 import torch
 from flax import nnx
-from utils import config
+from utils import RUN_DIR, WEIGHT_DIR, config
 
 from kaem_hls import GENFloat, export_weights, load_weights, make_gen_spec, restore_generator
-
-RUN_DIR = Path("data/kaem_celeb_a").resolve()
-WEIGHT_DIR = RUN_DIR / "flax_weights"
 
 
 def verify_flax_vs_torch(

@@ -10,15 +10,11 @@ from .utils import pad_map, unwrap_quant
 class QuantGEN(nn.Module):
     """
     - ConvTranspose weights: signed INT8, per-output-channel (Brevitas)
-    - Bias, ReLU, Hardtanh: 8-bit
-
-    weight bitwidth: 8, act bitwidth: 8
+    - ReLU / HardTanh activations: 8-bit
+    - Input QuantIdentity: 8-bit
     """
 
-    def __init__(
-        self,
-        layers: list[dict],
-    ):
+    def __init__(self, layers: list[dict]):
         super().__init__()
         self.inp = qnn.QuantIdentity(bit_width=8, return_quant_tensor=True)
         self.ops = nn.ModuleList()
@@ -56,7 +52,7 @@ class QuantGEN(nn.Module):
                         return_quant_tensor=True,
                     )
                 )
-                self.op_names.append(f"HardSwish {layer_idx}")
+                self.op_names.append(f"ReLU {layer_idx}")
 
             elif t == "HardTanh":
                 self.ops.append(
@@ -80,17 +76,18 @@ class QuantGEN(nn.Module):
         z = self.inp(z)
         for op in self.ops:
             z = op(z)
-
         return unwrap_quant(z)
 
     def forward_trace(self, z: torch.Tensor) -> list[tuple[str, torch.Tensor]]:
         trace: list[tuple[str, torch.Tensor]] = []
         trace.append(("input", z.detach().clone()))
 
+        z = self.inp(z)
+        trace.append(("inp", unwrap_quant(z).detach().clone()))
+
         for name, op in zip(self.op_names, self.ops):
             z = op(z)
-            z_value = unwrap_quant(z).detach().clone()
-            trace.append((name, z_value))
+            trace.append((name, unwrap_quant(z).detach().clone()))
 
         return trace
 
@@ -99,6 +96,10 @@ class QuantGEN(nn.Module):
         print("=" * 120)
         print("QUANT PARAMS")
         print("=" * 120)
+
+        print()
+        print("inp QuantIdentity:")
+        print("  bit_width:         8")
 
         for idx, op in enumerate(self.ops):
             if isinstance(op, qnn.QuantConvTranspose2d):
@@ -114,7 +115,6 @@ class QuantGEN(nn.Module):
                         f"shape={tuple(integer_weight.shape)} "
                         f"dtype={integer_weight.dtype}"
                     )
-
                     print(
                         "  integer range:     "
                         f"[{int(integer_weight.min())}, "
@@ -128,13 +128,7 @@ class QuantGEN(nn.Module):
                     print(f"  scale min/max:     [{scale_np.min():.8e}, {scale_np.max():.8e}]")
 
                 print("  weight bit width:      8")
-                print("  activation bit width: 16")
-
-            elif isinstance(op, qnn.QuantIdentity):
-                print()
-                print(f"{self.op_names[idx]}:")
-                print("  signed:            True")
-                print("  narrow range:      True")
+                print("  activation bit width:  8")
 
         print()
         print("=" * 120)

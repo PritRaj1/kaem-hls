@@ -1,10 +1,18 @@
-from pathlib import Path
-
 import numpy as np
 import torch
 from brevitas.export import export_qonnx
 from brevitas.graph.calibrate import calibration_mode
-from utils import config, plot_sample
+from utils import (
+    IMG_DIR,
+    RUN_DIR,
+    SEED,
+    WEIGHT_DIR,
+    _load_prior,
+    config,
+    plot_sample,
+    sample_batch_float,
+    sample_batch_hw,
+)
 
 from kaem_hls import (
     GENFloat,
@@ -14,72 +22,6 @@ from kaem_hls import (
     stamp_tconv_attrs,
     unwrap_quant,
 )
-
-RUN_DIR = Path("data/kaem_celeb_a").resolve()
-IMG_DIR = Path("images").resolve()
-WEIGHT_DIR = RUN_DIR / "flax_weights"
-LUT_PATH = RUN_DIR / "inv_cdf_lut.npy"
-ALPHA_PATH = RUN_DIR / "mixture_alpha.npy"
-SEED = 1234
-
-
-def _load_prior() -> tuple[np.ndarray, np.ndarray]:
-    lut = np.load(LUT_PATH).astype(np.float32)
-    alpha = np.load(ALPHA_PATH).astype(np.float32)
-    return lut, alpha
-
-
-def _alpha_prob(alpha: np.ndarray) -> np.ndarray:
-    ap = np.exp(alpha - np.max(alpha, axis=0, keepdims=True))
-    ap /= np.sum(ap, axis=0, keepdims=True)
-    return ap
-
-
-def sample_batch_float(
-    lut: np.ndarray,
-    alpha: np.ndarray,
-    batch_size: int,
-    rng: np.random.Generator,
-) -> torch.Tensor:
-    """Continuous float LUT samples"""
-    Q, P, L = lut.shape
-    ap = _alpha_prob(alpha)
-    z_batch = []
-    for _ in range(batch_size):
-        q_idx = [int(rng.choice(Q, p=ap[:, i])) for i in range(P)]
-        u_q15 = rng.integers(0, 32768, size=P, dtype=np.int64)
-        idx = (u_q15 * (L - 1)) >> 15
-        z_batch.append(lut[q_idx, np.arange(P), idx])
-
-    z = np.asarray(z_batch, dtype=np.float32).reshape(batch_size, P, 1, 1)
-    return torch.from_numpy(z)
-
-
-def sample_batch_hw(
-    lut: np.ndarray,
-    alpha: np.ndarray,
-    scale: float,
-    batch_size: int,
-    rng: np.random.Generator,
-) -> torch.Tensor:
-    """
-    FPGA uses:
-        - z_i8 = clip(round(lut_f / scale), -128, 127)
-        - z_f  = z_i8 * scale
-    """
-    Q, P, L = lut.shape
-    ap = _alpha_prob(alpha)
-    z_batch = []
-    for _ in range(batch_size):
-        q_idx = [int(rng.choice(Q, p=ap[:, i])) for i in range(P)]
-        u_q15 = rng.integers(0, 32768, size=P, dtype=np.int64)
-        idx = (u_q15 * (L - 1)) >> 15
-        z_f = lut[q_idx, np.arange(P), idx]
-        z_i8 = np.clip(np.round(z_f / scale), -128, 127).astype(np.int8)
-        z_batch.append(z_i8.astype(np.float32) * np.float32(scale))
-
-    z = np.asarray(z_batch, dtype=np.float32).reshape(batch_size, P, 1, 1)
-    return torch.from_numpy(z)
 
 
 def compare_outputs(
@@ -208,6 +150,14 @@ def main() -> None:
     load_weights(quant_gen, WEIGHT_DIR)
     float_gen.eval()
     quant_gen.eval()
+
+    qat_path = RUN_DIR / "quant_gen_qat.pt"
+    if qat_path.is_file():
+        ckpt = torch.load(qat_path, map_location="cpu", weights_only=False)
+        quant_gen.load_state_dict(ckpt["state_dict"], strict=True)
+        print(f"loaded QAT weights from {qat_path} (steps={ckpt.get('steps')})")
+    else:
+        print(f"no QAT ckpt at {qat_path}; PTQ calib only")
 
     print()
     print("1. calibrate input scale on float LUT z")

@@ -51,7 +51,9 @@ def finn() -> None:
 
 def main() -> None:
     host("flax_import.py")
+    host("qat.py")
     host("quantize_net.py")
+    host("quality_check.py")
     host("mk_lut.py")
     finn()
 
