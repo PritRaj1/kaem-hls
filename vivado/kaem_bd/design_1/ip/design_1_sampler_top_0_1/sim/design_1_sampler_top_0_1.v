@@ -48,7 +48,7 @@
 
 
 // IP VLNV: xilinx.com:hls:sampler_top:1.0
-// IP Revision: 2114873993
+// IP Revision: 2114895114
 
 `timescale 1ns/1ps
 

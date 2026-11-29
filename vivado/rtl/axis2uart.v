@@ -11,8 +11,8 @@ module axis2uart #(
     output reg         txd,
     output reg         done
 );
-  localparam DIV        = CLK_HZ / BAUD;  // clocks per bit
-  localparam FRAME_BITS = 10;             // {stop, data[7:0], start}
+  localparam DIV = CLK_HZ / BAUD;  // clocks per bit
+  localparam FRAME_BITS = 10;  // {stop, data[7:0], start}
 
   reg                  busy;
   reg [           3:0] bit_left;
@@ -42,7 +42,7 @@ module axis2uart #(
         if (s_axis_tvalid && s_axis_tready) begin
           word     <= s_axis_tdata;
           byte_idx <= 2'd0;
-          shreg    <= {1'b1, s_axis_tdata[7:0], 1'b0};
+          shreg    <= {1'b1, 1'b1, s_axis_tdata[7:0]};
           txd      <= 1'b0;  // start bit, little endian byte0 first
           bit_left <= FRAME_BITS - 1;
           div_cnt  <= 16'd0;
@@ -50,8 +50,6 @@ module axis2uart #(
         end
       end else if (div_cnt == DIV - 1) begin
         div_cnt <= 16'd0;
-        txd     <= shreg[1];
-        shreg   <= {1'b1, shreg[FRAME_BITS-1:1]};
         if (bit_left == 4'd0) begin  // Finished one UART byte
           if (byte_idx == 2'd3) begin  // Finished all 4 bytes
             busy <= 1'b0;
@@ -64,17 +62,18 @@ module axis2uart #(
             end
           end else begin  // Next byte of float
             case (byte_idx)
-              2'd0: shreg <= {1'b1, word[15:8], 1'b0};
-              2'd1: shreg <= {1'b1, word[23:16], 1'b0};
-              2'd2: shreg <= {1'b1, word[31:24], 1'b0};
-              default: shreg <= {1'b1, 8'd0, 1'b0};
+              2'd0: shreg <= {1'b1, 1'b1, word[15:8]};
+              2'd1: shreg <= {1'b1, 1'b1, word[23:16]};
+              2'd2: shreg <= {1'b1, 1'b1, word[31:24]};
+              default: shreg <= {1'b1, 1'b1, 8'd0};
             endcase
             byte_idx <= byte_idx + 2'd1;
             txd      <= 1'b0;
             bit_left <= FRAME_BITS - 1;
-            div_cnt  <= 16'd0;
           end
         end else begin
+          txd      <= shreg[0];
+          shreg    <= {1'b1, shreg[FRAME_BITS-1:1]};
           bit_left <= bit_left - 4'd1;
         end
       end else begin

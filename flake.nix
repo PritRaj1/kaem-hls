@@ -33,6 +33,7 @@
           clang-tools
           cmake-format
           verible
+          iverilog
           uv
         ];
 

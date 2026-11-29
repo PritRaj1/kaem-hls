@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-//Date        : Sun Nov 29 10:33:59 2026
+//Date        : Sun Nov 29 13:57:53 2026
 //Host        : archangel running 64-bit Ubuntu 26.04.1 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=9,numReposBlks=9,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=1,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=9,da_board_cnt=5,da_clkrst_cnt=2,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=8,numReposBlks=8,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=1,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=9,da_board_cnt=5,da_clkrst_cnt=2,synth_mode=None}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clk_50MHz,
     reset_rtl_0,
@@ -88,7 +88,6 @@ module design_1
   wire sampler_top_0_m_axis_z_TREADY;
   wire sampler_top_0_m_axis_z_TVALID;
   wire txd;
-  wire [0:0]xlconstant_0_dout;
 
   design_1_axi_smc_0 axi_smc
        (.M00_AXI_araddr(axi_smc_M00_AXI_ARADDR),
@@ -160,7 +159,7 @@ module design_1
         .dina({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b0,1'b0}),
         .douta(blk_mem_gen_0_douta),
         .ena(sampler_top_0_lut_ce0),
-        .wea(xlconstant_0_dout));
+        .wea(1'b0));
   design_1_clk_wiz_0 clk_wiz
        (.clk_in1(clk_50MHz),
         .clk_out1(clk_wiz_clk_out1),
@@ -215,7 +214,7 @@ module design_1
         .s_axis_0_tdata(sampler_top_0_m_axis_z_TDATA),
         .s_axis_0_tready(sampler_top_0_m_axis_z_TREADY),
         .s_axis_0_tvalid(sampler_top_0_m_axis_z_TVALID),
-        .sim_finish(xlconstant_0_dout));
+        .sim_finish(1'b0));
   design_1_rst_clk_wiz_100M_0 rst_clk_wiz_100M
        (.aux_reset_in(1'b1),
         .dcm_locked(clk_wiz_locked),
@@ -249,6 +248,4 @@ module design_1
         .s_axi_ctrl_WREADY(axi_smc_M00_AXI_WREADY),
         .s_axi_ctrl_WSTRB(axi_smc_M00_AXI_WSTRB),
         .s_axi_ctrl_WVALID(axi_smc_M00_AXI_WVALID));
-  design_1_xlconstant_0_0 xlconstant_0
-       (.dout(xlconstant_0_dout));
 endmodule

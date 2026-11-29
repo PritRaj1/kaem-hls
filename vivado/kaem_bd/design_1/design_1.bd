@@ -5,7 +5,7 @@
       "device": "xc7k325tffg676-2",
       "name": "design_1",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
-      "synth_flow_mode": "Hierarchical",
+      "synth_flow_mode": "None",
       "tool_version": "2025.1",
       "validated": "true"
     },
@@ -17,8 +17,7 @@
       "jtag_axi_0": "",
       "axi_smc": "",
       "axis2uart_0": "",
-      "sampler_top_0": "",
-      "xlconstant_0": ""
+      "sampler_top_0": ""
     },
     "ports": {
       "clk_50MHz": {
@@ -568,24 +567,11 @@
       },
       "sampler_top_0": {
         "vlnv": "xilinx.com:hls:sampler_top:1.0",
-        "ip_revision": "2114873993",
+        "ip_revision": "2114895114",
         "xci_name": "design_1_sampler_top_0_1",
         "xci_path": "ip/design_1_sampler_top_0_1/design_1_sampler_top_0_1.xci",
         "inst_hier_path": "sampler_top_0",
         "has_run_ip_tcl": "true"
-      },
-      "xlconstant_0": {
-        "vlnv": "xilinx.com:ip:xlconstant:1.1",
-        "ip_revision": "10",
-        "xci_name": "design_1_xlconstant_0_0",
-        "xci_path": "ip/design_1_xlconstant_0_0/design_1_xlconstant_0_0.xci",
-        "inst_hier_path": "xlconstant_0",
-        "has_run_ip_tcl": "true",
-        "parameters": {
-          "CONST_VAL": {
-            "value": "0"
-          }
-        }
       }
     },
     "interface_nets": {
@@ -641,8 +627,8 @@
           "blk_mem_gen_0/clka",
           "axi_smc/aclk",
           "jtag_axi_0/aclk",
-          "sampler_top_0/ap_clk",
-          "axis2uart_0/aclk"
+          "axis2uart_0/aclk",
+          "sampler_top_0/ap_clk"
         ]
       },
       "clk_wiz_locked": {
@@ -664,8 +650,8 @@
           "kaem_gen_wrapper_0/ap_rst_n",
           "jtag_axi_0/aresetn",
           "axi_smc/aresetn",
-          "sampler_top_0/ap_rst_n",
-          "axis2uart_0/aresetn"
+          "axis2uart_0/aresetn",
+          "sampler_top_0/ap_rst_n"
         ]
       },
       "sampler_top_0_lut_address0": {
@@ -678,13 +664,6 @@
         "ports": [
           "sampler_top_0/lut_ce0",
           "blk_mem_gen_0/ena"
-        ]
-      },
-      "xlconstant_0_dout": {
-        "ports": [
-          "xlconstant_0/dout",
-          "kaem_gen_wrapper_0/sim_finish",
-          "blk_mem_gen_0/wea"
         ]
       }
     },
