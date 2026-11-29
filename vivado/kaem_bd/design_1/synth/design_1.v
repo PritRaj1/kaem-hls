@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-//Date        : Wed Nov 25 18:53:56 2026
+//Date        : Sun Nov 29 10:33:59 2026
 //Host        : archangel running 64-bit Ubuntu 26.04.1 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -36,7 +36,6 @@ module design_1
   wire axi_smc_M00_AXI_WREADY;
   wire [3:0]axi_smc_M00_AXI_WSTRB;
   wire axi_smc_M00_AXI_WVALID;
-  wire axis2uart_0_s_axis_tready;
   wire [7:0]blk_mem_gen_0_douta;
   wire clk_50MHz;
   wire clk_wiz_clk_out1;
@@ -78,14 +77,15 @@ module design_1
   wire jtag_axi_0_M_AXI_WREADY;
   wire [3:0]jtag_axi_0_M_AXI_WSTRB;
   wire jtag_axi_0_M_AXI_WVALID;
-  wire [31:0]kaem_gen_wrapper_0_m_axis_0_tdata;
-  wire kaem_gen_wrapper_0_m_axis_0_tvalid;
-  wire kaem_gen_wrapper_0_s_axis_0_tready;
+  wire [31:0]kaem_gen_wrapper_0_m_axis_0_TDATA;
+  wire kaem_gen_wrapper_0_m_axis_0_TREADY;
+  wire kaem_gen_wrapper_0_m_axis_0_TVALID;
   wire reset_rtl_0;
   wire [0:0]rst_clk_wiz_100M_peripheral_aresetn;
   wire [17:0]sampler_top_0_lut_address0;
   wire sampler_top_0_lut_ce0;
   wire [31:0]sampler_top_0_m_axis_z_TDATA;
+  wire sampler_top_0_m_axis_z_TREADY;
   wire sampler_top_0_m_axis_z_TVALID;
   wire txd;
   wire [0:0]xlconstant_0_dout;
@@ -150,9 +150,9 @@ module design_1
   design_1_axis2uart_0_3 axis2uart_0
        (.aclk(clk_wiz_clk_out1),
         .aresetn(rst_clk_wiz_100M_peripheral_aresetn),
-        .s_axis_tdata(kaem_gen_wrapper_0_m_axis_0_tdata),
-        .s_axis_tready(axis2uart_0_s_axis_tready),
-        .s_axis_tvalid(kaem_gen_wrapper_0_m_axis_0_tvalid),
+        .s_axis_tdata(kaem_gen_wrapper_0_m_axis_0_TDATA),
+        .s_axis_tready(kaem_gen_wrapper_0_m_axis_0_TREADY),
+        .s_axis_tvalid(kaem_gen_wrapper_0_m_axis_0_TVALID),
         .txd(txd));
   design_1_blk_mem_gen_0_0 blk_mem_gen_0
        (.addra(sampler_top_0_lut_address0),
@@ -209,11 +209,11 @@ module design_1
   design_1_kaem_gen_wrapper_0_0 kaem_gen_wrapper_0
        (.ap_clk(clk_wiz_clk_out1),
         .ap_rst_n(rst_clk_wiz_100M_peripheral_aresetn),
-        .m_axis_0_tdata(kaem_gen_wrapper_0_m_axis_0_tdata),
-        .m_axis_0_tready(axis2uart_0_s_axis_tready),
-        .m_axis_0_tvalid(kaem_gen_wrapper_0_m_axis_0_tvalid),
+        .m_axis_0_tdata(kaem_gen_wrapper_0_m_axis_0_TDATA),
+        .m_axis_0_tready(kaem_gen_wrapper_0_m_axis_0_TREADY),
+        .m_axis_0_tvalid(kaem_gen_wrapper_0_m_axis_0_TVALID),
         .s_axis_0_tdata(sampler_top_0_m_axis_z_TDATA),
-        .s_axis_0_tready(kaem_gen_wrapper_0_s_axis_0_tready),
+        .s_axis_0_tready(sampler_top_0_m_axis_z_TREADY),
         .s_axis_0_tvalid(sampler_top_0_m_axis_z_TVALID),
         .sim_finish(xlconstant_0_dout));
   design_1_rst_clk_wiz_100M_0 rst_clk_wiz_100M
@@ -230,7 +230,7 @@ module design_1
         .lut_ce0(sampler_top_0_lut_ce0),
         .lut_q0(blk_mem_gen_0_douta),
         .m_axis_z_TDATA(sampler_top_0_m_axis_z_TDATA),
-        .m_axis_z_TREADY(kaem_gen_wrapper_0_s_axis_0_tready),
+        .m_axis_z_TREADY(sampler_top_0_m_axis_z_TREADY),
         .m_axis_z_TVALID(sampler_top_0_m_axis_z_TVALID),
         .s_axi_ctrl_ARADDR(axi_smc_M00_AXI_ARADDR),
         .s_axi_ctrl_ARREADY(axi_smc_M00_AXI_ARREADY),

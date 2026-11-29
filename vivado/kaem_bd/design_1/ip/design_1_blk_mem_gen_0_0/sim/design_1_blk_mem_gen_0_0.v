@@ -106,7 +106,7 @@ output wire [7 : 0] douta;
     .C_HAS_REGCEA(0),
     .C_USE_BYTE_WEA(0),
     .C_WEA_WIDTH(1),
-    .C_WRITE_MODE_A("WRITE_FIRST"),
+    .C_WRITE_MODE_A("READ_FIRST"),
     .C_WRITE_WIDTH_A(8),
     .C_READ_WIDTH_A(8),
     .C_WRITE_DEPTH_A(209920),
@@ -126,7 +126,7 @@ output wire [7 : 0] douta;
     .C_WRITE_DEPTH_B(209920),
     .C_READ_DEPTH_B(209920),
     .C_ADDRB_WIDTH(18),
-    .C_HAS_MEM_OUTPUT_REGS_A(1),
+    .C_HAS_MEM_OUTPUT_REGS_A(0),
     .C_HAS_MEM_OUTPUT_REGS_B(0),
     .C_HAS_MUX_OUTPUT_REGS_A(0),
     .C_HAS_MUX_OUTPUT_REGS_B(0),
@@ -152,7 +152,7 @@ output wire [7 : 0] douta;
     .C_DISABLE_WARN_BHV_RANGE(0),
     .C_COUNT_36K_BRAM("51"),
     .C_COUNT_18K_BRAM("1"),
-    .C_EST_POWER_SUMMARY("Estimated Power for IP     :     2.529865 mW")
+    .C_EST_POWER_SUMMARY("Estimated Power for IP     :     2.712947 mW")
   ) inst (
     .clka(clka),
     .rsta(1'D0),

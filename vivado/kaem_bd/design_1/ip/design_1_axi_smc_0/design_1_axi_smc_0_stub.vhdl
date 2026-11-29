@@ -2,7 +2,7 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
--- Date        : Wed Nov 25 19:02:38 2026
+-- Date        : Sun Nov 29 10:34:45 2026
 -- Host        : archangel running 64-bit Ubuntu 26.04.1 LTS
 -- Command     : write_vhdl -force -mode synth_stub
 --               /home/prithvi/Work/kaem-hls/vivado/kaem_bd/design_1/ip/design_1_axi_smc_0/design_1_axi_smc_0_stub.vhdl

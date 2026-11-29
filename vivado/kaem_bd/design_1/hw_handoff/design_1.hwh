@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Nov 25 18:53:59 2026" VIVADOVERSION="2025.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sun Nov 29 10:34:02 2026" VIVADOVERSION="2025.1">
 
   <SYSTEMINFO ARCH="kintex7" DEVICE="7k325t" NAME="design_1" PACKAGE="ffg676" SPEEDGRADE="-2"/>
 
@@ -470,9 +470,8 @@
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="done" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="31" NAME="s_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="kaem_gen_wrapper_0_m_axis_0_tdata">
+        <PORT DIR="I" LEFT="31" NAME="s_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="axis2uart_0_s_axis_tdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="m_axis_0_tdata"/>
             <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="m_axis_0_tdata"/>
           </CONNECTIONS>
         </PORT>
@@ -480,13 +479,9 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="m_axis_0_tready"/>
           </CONNECTIONS>
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="m_axis_0_tready"/>
-          </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axis_tvalid" SIGIS="undef" SIGNAME="kaem_gen_wrapper_0_m_axis_0_tvalid">
+        <PORT DIR="I" NAME="s_axis_tvalid" SIGIS="undef" SIGNAME="axis2uart_0_s_axis_tvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="m_axis_0_tvalid"/>
             <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="m_axis_0_tvalid"/>
           </CONNECTIONS>
         </PORT>
@@ -547,13 +542,13 @@
         <PARAMETER NAME="C_EN_SAFETY_CKT" VALUE="0"/>
         <PARAMETER NAME="C_EN_SHUTDOWN_PIN" VALUE="0"/>
         <PARAMETER NAME="C_EN_SLEEP_PIN" VALUE="0"/>
-        <PARAMETER NAME="C_EST_POWER_SUMMARY" VALUE="Estimated Power for IP     :     2.529865 mW"/>
+        <PARAMETER NAME="C_EST_POWER_SUMMARY" VALUE="Estimated Power for IP     :     2.712947 mW"/>
         <PARAMETER NAME="C_FAMILY" VALUE="kintex7"/>
         <PARAMETER NAME="C_HAS_AXI_ID" VALUE="0"/>
         <PARAMETER NAME="C_HAS_ENA" VALUE="1"/>
         <PARAMETER NAME="C_HAS_ENB" VALUE="0"/>
         <PARAMETER NAME="C_HAS_INJECTERR" VALUE="0"/>
-        <PARAMETER NAME="C_HAS_MEM_OUTPUT_REGS_A" VALUE="1"/>
+        <PARAMETER NAME="C_HAS_MEM_OUTPUT_REGS_A" VALUE="0"/>
         <PARAMETER NAME="C_HAS_MEM_OUTPUT_REGS_B" VALUE="0"/>
         <PARAMETER NAME="C_HAS_MUX_OUTPUT_REGS_A" VALUE="0"/>
         <PARAMETER NAME="C_HAS_MUX_OUTPUT_REGS_B" VALUE="0"/>
@@ -594,7 +589,7 @@
         <PARAMETER NAME="C_WEB_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_WRITE_DEPTH_A" VALUE="209920"/>
         <PARAMETER NAME="C_WRITE_DEPTH_B" VALUE="209920"/>
-        <PARAMETER NAME="C_WRITE_MODE_A" VALUE="WRITE_FIRST"/>
+        <PARAMETER NAME="C_WRITE_MODE_A" VALUE="READ_FIRST"/>
         <PARAMETER NAME="C_WRITE_MODE_B" VALUE="WRITE_FIRST"/>
         <PARAMETER NAME="C_WRITE_WIDTH_A" VALUE="8"/>
         <PARAMETER NAME="C_WRITE_WIDTH_B" VALUE="8"/>
@@ -627,7 +622,7 @@
         <PARAMETER NAME="Load_Init_File" VALUE="true"/>
         <PARAMETER NAME="MEM_FILE" VALUE="NONE"/>
         <PARAMETER NAME="Memory_Type" VALUE="Single_Port_RAM"/>
-        <PARAMETER NAME="Operating_Mode_A" VALUE="WRITE_FIRST"/>
+        <PARAMETER NAME="Operating_Mode_A" VALUE="READ_FIRST"/>
         <PARAMETER NAME="Operating_Mode_B" VALUE="WRITE_FIRST"/>
         <PARAMETER NAME="Output_Reset_Value_A" VALUE="0"/>
         <PARAMETER NAME="Output_Reset_Value_B" VALUE="0"/>
@@ -647,7 +642,7 @@
         <PARAMETER NAME="Read_Width_A" VALUE="8"/>
         <PARAMETER NAME="Read_Width_B" VALUE="8"/>
         <PARAMETER NAME="Register_PortA_Output_of_Memory_Core" VALUE="false"/>
-        <PARAMETER NAME="Register_PortA_Output_of_Memory_Primitives" VALUE="true"/>
+        <PARAMETER NAME="Register_PortA_Output_of_Memory_Primitives" VALUE="false"/>
         <PARAMETER NAME="Register_PortB_Output_of_Memory_Core" VALUE="false"/>
         <PARAMETER NAME="Register_PortB_Output_of_Memory_Primitives" VALUE="false"/>
         <PARAMETER NAME="Remaining_Memory_Locations" VALUE="0"/>
@@ -1641,9 +1636,8 @@
             <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="m_axis_0_tdata" RIGHT="0" SIGIS="undef" SIGNAME="kaem_gen_wrapper_0_m_axis_0_tdata">
+        <PORT DIR="O" LEFT="31" NAME="m_axis_0_tdata" RIGHT="0" SIGIS="undef" SIGNAME="axis2uart_0_s_axis_tdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axis2uart_0" PORT="s_axis_tdata"/>
             <CONNECTION INSTANCE="axis2uart_0" PORT="s_axis_tdata"/>
           </CONNECTIONS>
         </PORT>
@@ -1651,19 +1645,14 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="axis2uart_0" PORT="s_axis_tready"/>
           </CONNECTIONS>
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axis2uart_0" PORT="s_axis_tready"/>
-          </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="m_axis_0_tvalid" SIGIS="undef" SIGNAME="kaem_gen_wrapper_0_m_axis_0_tvalid">
+        <PORT DIR="O" NAME="m_axis_0_tvalid" SIGIS="undef" SIGNAME="axis2uart_0_s_axis_tvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="axis2uart_0" PORT="s_axis_tvalid"/>
             <CONNECTION INSTANCE="axis2uart_0" PORT="s_axis_tvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="s_axis_0_tdata" RIGHT="0" SIGIS="undef" SIGNAME="sampler_top_0_m_axis_z_TDATA">
+        <PORT DIR="I" LEFT="31" NAME="s_axis_0_tdata" RIGHT="0" SIGIS="undef" SIGNAME="kaem_gen_wrapper_0_s_axis_0_tdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="sampler_top_0" PORT="m_axis_z_TDATA"/>
             <CONNECTION INSTANCE="sampler_top_0" PORT="m_axis_z_TDATA"/>
           </CONNECTIONS>
         </PORT>
@@ -1671,13 +1660,9 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="sampler_top_0" PORT="m_axis_z_TREADY"/>
           </CONNECTIONS>
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sampler_top_0" PORT="m_axis_z_TREADY"/>
-          </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s_axis_0_tvalid" SIGIS="undef" SIGNAME="sampler_top_0_m_axis_z_TVALID">
+        <PORT DIR="I" NAME="s_axis_0_tvalid" SIGIS="undef" SIGNAME="kaem_gen_wrapper_0_s_axis_0_tvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="sampler_top_0" PORT="m_axis_z_TVALID"/>
             <CONNECTION INSTANCE="sampler_top_0" PORT="m_axis_z_TVALID"/>
           </CONNECTIONS>
         </PORT>
@@ -2079,9 +2064,8 @@
             <CONNECTION INSTANCE="blk_mem_gen_0" PORT="douta"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="m_axis_z_TDATA" RIGHT="0" SIGIS="undef" SIGNAME="sampler_top_0_m_axis_z_TDATA">
+        <PORT DIR="O" LEFT="31" NAME="m_axis_z_TDATA" RIGHT="0" SIGIS="undef" SIGNAME="kaem_gen_wrapper_0_s_axis_0_tdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="s_axis_0_tdata"/>
             <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="s_axis_0_tdata"/>
           </CONNECTIONS>
         </PORT>
@@ -2089,13 +2073,9 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="s_axis_0_tready"/>
           </CONNECTIONS>
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="s_axis_0_tready"/>
-          </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="m_axis_z_TVALID" SIGIS="undef" SIGNAME="sampler_top_0_m_axis_z_TVALID">
+        <PORT DIR="O" NAME="m_axis_z_TVALID" SIGIS="undef" SIGNAME="kaem_gen_wrapper_0_s_axis_0_tvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="s_axis_0_tvalid"/>
             <CONNECTION INSTANCE="kaem_gen_wrapper_0" PORT="s_axis_0_tvalid"/>
           </CONNECTIONS>
         </PORT>

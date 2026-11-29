@@ -266,6 +266,12 @@
           "Load_Init_File": {
             "value": "true"
           },
+          "Operating_Mode_A": {
+            "value": "READ_FIRST"
+          },
+          "Register_PortA_Output_of_Memory_Primitives": {
+            "value": "false"
+          },
           "Write_Depth_A": {
             "value": "209920"
           },
@@ -609,12 +615,6 @@
       }
     },
     "nets": {
-      "axis2uart_0_s_axis_tready": {
-        "ports": [
-          "axis2uart_0/s_axis_tready",
-          "kaem_gen_wrapper_0/m_axis_0_tready"
-        ]
-      },
       "axis2uart_0_txd": {
         "ports": [
           "axis2uart_0/txd",
@@ -651,24 +651,6 @@
           "rst_clk_wiz_100M/dcm_locked"
         ]
       },
-      "kaem_gen_wrapper_0_m_axis_0_tdata": {
-        "ports": [
-          "kaem_gen_wrapper_0/m_axis_0_tdata",
-          "axis2uart_0/s_axis_tdata"
-        ]
-      },
-      "kaem_gen_wrapper_0_m_axis_0_tvalid": {
-        "ports": [
-          "kaem_gen_wrapper_0/m_axis_0_tvalid",
-          "axis2uart_0/s_axis_tvalid"
-        ]
-      },
-      "kaem_gen_wrapper_0_s_axis_0_tready": {
-        "ports": [
-          "kaem_gen_wrapper_0/s_axis_0_tready",
-          "sampler_top_0/m_axis_z_TREADY"
-        ]
-      },
       "reset_rtl_0_1": {
         "ports": [
           "reset_rtl_0",
@@ -696,18 +678,6 @@
         "ports": [
           "sampler_top_0/lut_ce0",
           "blk_mem_gen_0/ena"
-        ]
-      },
-      "sampler_top_0_m_axis_z_TDATA": {
-        "ports": [
-          "sampler_top_0/m_axis_z_TDATA",
-          "kaem_gen_wrapper_0/s_axis_0_tdata"
-        ]
-      },
-      "sampler_top_0_m_axis_z_TVALID": {
-        "ports": [
-          "sampler_top_0/m_axis_z_TVALID",
-          "kaem_gen_wrapper_0/s_axis_0_tvalid"
         ]
       },
       "xlconstant_0_dout": {
