@@ -32,6 +32,7 @@
           ninja
           clang-tools
           cmake-format
+          verible
           uv
         ];
 

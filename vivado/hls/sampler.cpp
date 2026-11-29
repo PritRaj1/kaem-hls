@@ -3,8 +3,17 @@
 #include "hls_stream.h"
 #include "lut_sizes.h"
 
-// One latent dim per beat; INT8 sign-extended into 32-bit TDATA.
+// Global_in FLOAT32, in_w=32. One latent dim per beat.
 using axis_t = ap_axis<32, 0, 0, 0>;
+
+static ap_uint<32> float_to_bits(float x) {
+  union {
+    float f;
+    unsigned int u;
+  } v;
+  v.f = x;
+  return (ap_uint<32>)v.u;
+}
 
 extern "C" void sampler_top(ap_uint<16> q, ap_uint<16> u_q15[P],
                             ap_int<8> lut[LUT_DEPTH],
@@ -33,9 +42,11 @@ extern "C" void sampler_top(ap_uint<16> q, ap_uint<16> u_q15[P],
     ap_uint<32> addr = ((ap_uint<32>)q * P + p) * LUT_SIZE + idx;
     ap_int<8> z_i8 = lut[addr];
 
-    // Signed INT8
+    // Dequant for FINN FLOAT32 input
+    float z_f = (float)z_i8 * INPUT_SCALE;
+
     axis_t beat;
-    beat.data = (ap_uint<32>)(ap_int<32>)z_i8; // sign-extend into TDATA[31:0]
+    beat.data = float_to_bits(z_f);
     beat.keep = 0xF;
     beat.strb = 0xF;
     beat.last = (p == P - 1) ? 1 : 0;
