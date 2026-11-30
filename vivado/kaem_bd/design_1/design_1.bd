@@ -446,6 +446,11 @@
         "xci_path": "ip/design_1_axis2uart_0_3/design_1_axis2uart_0_3.xci",
         "inst_hier_path": "axis2uart_0",
         "has_run_ip_tcl": "true",
+        "parameters": {
+          "BAUD": {
+            "value": "921600"
+          }
+        },
         "reference_info": {
           "ref_type": "hdl",
           "ref_name": "axis2uart",
@@ -567,7 +572,7 @@
       },
       "sampler_top_0": {
         "vlnv": "xilinx.com:hls:sampler_top:1.0",
-        "ip_revision": "2114895114",
+        "ip_revision": "2114895199",
         "xci_name": "design_1_sampler_top_0_1",
         "xci_path": "ip/design_1_sampler_top_0_1/design_1_sampler_top_0_1.xci",
         "inst_hier_path": "sampler_top_0",

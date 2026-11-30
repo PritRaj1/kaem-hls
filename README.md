@@ -63,5 +63,11 @@ vivado /tmp/finn_dev_$USER/vivado_stitch_proj_*/finn_vivado_stitch_proj.xpr
 ## Test
 
 ```bash
-uv run python scripts/uart_frame.py --port /dev/ttyUSB0 # update with open serial port
+uv run python fpga.uart_frame --port /dev/ttyUSB0 # update with open serial port
+```
+
+## Run demo
+
+```bash
+uv run python demo.py --port /dev/ttyUSB0 # update with open serial port
 ```

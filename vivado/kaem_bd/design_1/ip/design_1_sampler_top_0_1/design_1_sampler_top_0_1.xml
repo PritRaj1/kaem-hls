@@ -1120,7 +1120,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:43b579d6</spirit:value>
+            <spirit:value>9:81ad7607</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1134,11 +1134,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Nov 29 21:57:55 UTC 2026</spirit:value>
+            <spirit:value>Sun Nov 29 23:21:51 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:43b579d6</spirit:value>
+            <spirit:value>9:81ad7607</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1149,7 +1149,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:43b579d6</spirit:value>
+            <spirit:value>9:81ad7607</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1183,11 +1183,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Nov 29 21:57:55 UTC 2026</spirit:value>
+            <spirit:value>Sun Nov 29 23:21:51 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:6e2c4167</spirit:value>
+            <spirit:value>9:ac344eb6</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1203,11 +1203,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Nov 29 21:57:55 UTC 2026</spirit:value>
+            <spirit:value>Sun Nov 29 23:21:51 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:6e2c4167</spirit:value>
+            <spirit:value>9:ac344eb6</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1241,11 +1241,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Nov 29 21:57:55 UTC 2026</spirit:value>
+            <spirit:value>Sun Nov 29 23:21:51 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:43b579d6</spirit:value>
+            <spirit:value>9:81ad7607</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1261,11 +1261,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Nov 29 21:57:55 UTC 2026</spirit:value>
+            <spirit:value>Sun Nov 29 23:21:51 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:43b579d6</spirit:value>
+            <spirit:value>9:81ad7607</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1863,52 +1863,52 @@
         <spirit:userFileType>xci</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_ctrl_s_axi.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_ctrl_s_axi.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_flow_control_loop_pipe_sequential_init.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_flow_control_loop_pipe_sequential_init.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_fmul_32ns_32ns_32_3_max_dsp_1.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_fmul_32ns_32ns_32_3_max_dsp_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_hls_deadlock_idx0_monitor.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_hls_deadlock_idx0_monitor.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_hls_deadlock_kernel_monitor_top.vh</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_hls_deadlock_kernel_monitor_top.vh</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_mul_5ns_7ns_10_1_1.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_mul_5ns_7ns_10_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_regslice_both.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_regslice_both.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_sampler_top_Pipeline_VITIS_LOOP_30_1.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_sampler_top_Pipeline_VITIS_LOOP_30_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_sitofp_32s_32_4_no_dsp_1.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_sitofp_32s_32_4_no_dsp_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -2027,43 +2027,43 @@
         <spirit:userFileType>xci</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_ctrl_s_axi.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_ctrl_s_axi.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_flow_control_loop_pipe_sequential_init.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_flow_control_loop_pipe_sequential_init.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_fmul_32ns_32ns_32_3_max_dsp_1.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_fmul_32ns_32ns_32_3_max_dsp_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_hls_deadlock_idx0_monitor.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_hls_deadlock_idx0_monitor.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_hls_deadlock_kernel_monitor_top.vh</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_hls_deadlock_kernel_monitor_top.vh</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_mul_5ns_7ns_10_1_1.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_mul_5ns_7ns_10_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_regslice_both.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_regslice_both.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_sampler_top_Pipeline_VITIS_LOOP_30_1.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_sampler_top_Pipeline_VITIS_LOOP_30_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top_sitofp_32s_32_4_no_dsp_1.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top_sitofp_32s_32_4_no_dsp_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/bcb2/hdl/verilog/sampler_top.v</spirit:name>
+        <spirit:name>../../ipshared/2609/hdl/verilog/sampler_top.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
     </spirit:fileSet>
@@ -2142,7 +2142,7 @@
     <xilinx:coreExtensions>
       <xilinx:displayName>Sampler_top</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114895114</xilinx:coreRevision>
+      <xilinx:coreRevision>2114895199</xilinx:coreRevision>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>

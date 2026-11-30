@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'sampler_top_Pipeline_VITIS_LOOP_30_1'" level="0">
-<item name = "Date">Sun Nov 29 13:54:57 2026
+<item name = "Date">Sun Nov 29 15:19:41 2026
 </item>
 <item name = "Version">2025.1 (Build 6135595 on May 21 2025)</item>
 <item name = "Project">sampler_hls</item>

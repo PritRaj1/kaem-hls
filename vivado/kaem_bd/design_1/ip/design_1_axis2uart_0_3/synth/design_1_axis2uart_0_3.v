@@ -52,7 +52,7 @@
 
 (* X_CORE_INFO = "axis2uart,Vivado 2025.1" *)
 (* CHECK_LICENSE_TYPE = "design_1_axis2uart_0_3,axis2uart,{}" *)
-(* CORE_GENERATION_INFO = "design_1_axis2uart_0_3,axis2uart,{x_ipProduct=Vivado 2025.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=axis2uart,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CLK_HZ=100000000,BAUD=115200,NBEATS=12288}" *)
+(* CORE_GENERATION_INFO = "design_1_axis2uart_0_3,axis2uart,{x_ipProduct=Vivado 2025.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=axis2uart,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CLK_HZ=100000000,BAUD=921600,NBEATS=12288}" *)
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module design_1_axis2uart_0_3 (
@@ -86,7 +86,7 @@ output wire done;
 
   axis2uart #(
     .CLK_HZ(100000000),
-    .BAUD(115200),
+    .BAUD(921600),
     .NBEATS(12288)
   ) inst (
     .aclk(aclk),
