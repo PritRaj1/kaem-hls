@@ -60,14 +60,13 @@ vivado /tmp/finn_dev_$USER/vivado_stitch_proj_*/finn_vivado_stitch_proj.xpr
 6. `Generate bitstream`
 7. `Program board`
 
-## Test
-
-```bash
-uv run python fpga.uart_frame --port /dev/ttyUSB0 # update with open serial port
-```
-
 ## Run demo
 
 ```bash
 uv run python demo.py --port /dev/ttyUSB0 # update with open serial port
 ```
+
+<figure align="center">
+  <video src="images/demo.mp4" alt="Video for demo.py" width="600">
+  <figcaption><em>WORK IN PROGRESS: Crappy, compressed video of severely undertrained KAEM CelebA model on FPGA. GUI from [demo.py](./demo.py): `q` selects mixture component, `p` selects which dim/latent density to vary, `u` slider varies this dim's uniform noise input into the inverse transform sampling LUT, which interpolates the sample between different quantiles of the latent density (todo: convey this better) . Low-latency FPGA generation enables a high sample refresh rate here.</em></figcaption>
+</figure>

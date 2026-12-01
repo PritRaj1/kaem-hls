@@ -1,4 +1,3 @@
-from .fpga_client import generate
-from .utils import CHANNELS, HEIGHT, WIDTH, P, Q
+from .fpga_client import FpgaConfig, P, Q, close_session, generate, load_inv_cdf_lut
 
-__all__ = ["CHANNELS", "HEIGHT", "WIDTH", "P", "Q", "generate"]
+__all__ = ["FpgaConfig", "P", "Q", "close_session", "generate", "load_inv_cdf_lut"]
