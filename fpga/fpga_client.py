@@ -23,11 +23,10 @@ HEIGHT = 64
 CHANNELS = 3
 N_BEATS = WIDTH * HEIGHT * CHANNELS
 N_BYTES = N_BEATS * 4
-DEFAULT_BAUD = 2000000
+DEFAULT_BAUD = 1_500_000
 VIVADO = "vivado"
 
 SESSION_TCL = Path(__file__).with_name("session.tcl")
-RUN_DIR = Path("data/kaem_celeb_a").resolve()
 
 
 def float_to_q15(u: np.ndarray) -> np.ndarray:
@@ -38,31 +37,57 @@ def float_to_q15(u: np.ndarray) -> np.ndarray:
 def decode_frame(data: bytes) -> np.ndarray:
     if len(data) != N_BYTES:
         raise RuntimeError(f"expected {N_BYTES} bytes, got {len(data)}")
-
     x = np.frombuffer(data, dtype="<f4").astype(np.float32)
     img = x.reshape(CHANNELS, HEIGHT, WIDTH).transpose(1, 2, 0)
     return np.clip((img + 1.0) / 2.0, 0.0, 1.0)
 
 
-def read_uart(port: str, baud: int, n: int, timeout: float) -> bytes:
-    with serial.Serial(port, baud, timeout=timeout) as ser:
-        ser.reset_input_buffer()
-        return ser.read(n)
+@dataclass
+class FpgaConfig:
+    port: str = "/dev/ttyUSB0"
+    baud: int = DEFAULT_BAUD
+    timeout: float = 30.0
+    poll_ms: int = 2000  # max wait for ap_done
+    vivado: str = VIVADO
 
 
-def load_inv_cdf_lut() -> np.ndarray | None:
-    path = RUN_DIR / "inv_cdf_lut.npy"
-    if not path.is_file():
-        return None
+class UartSession:
+    """Persistently open serial port across demo lifetime."""
 
-    lut = np.load(path)
-    if lut.ndim != 3:
-        return None
+    def __init__(self, port: str, baud: int, timeout: float):
+        self.ser = serial.Serial(port, baud, timeout=timeout)
+        self.ser.reset_input_buffer()
+        self._lock = threading.Lock()
 
-    return lut
+    def read_exact(self, n: int, timeout: float) -> bytes:
+        with self._lock:
+            self.ser.timeout = timeout
+            self.ser.reset_input_buffer()
+            chunks: list[bytes] = []
+            got = 0
+            t0 = time.time()
+            while got < n:
+                if time.time() - t0 > timeout:
+                    raise TimeoutError(f"UART timeout: got {got}/{n} bytes")
+
+                chunk = self.ser.read(n - got)
+                if chunk:
+                    chunks.append(chunk)
+                    got += len(chunk)
+
+            return b"".join(chunks)
+
+    def close(self) -> None:
+        try:
+            self.ser.close()
+
+        except OSError:
+            pass
 
 
 class VivadoSession:
+    """Vivado Tcl process; JTAG/AXI opened once in session.tcl."""
+
     def __init__(self, vivado: str = VIVADO, ready_timeout: float = 120.0):
         if not SESSION_TCL.is_file():
             raise FileNotFoundError(f"Missing {SESSION_TCL}")
@@ -101,10 +126,10 @@ class VivadoSession:
         raise TimeoutError(f"Vivado timeout waiting for {wait_token}")
 
     def start_sampler(self, q: int, u_q15: np.ndarray, poll_ms: int = 2000) -> str:
+        """Write q + u, pulse ap_start, spin on ap_done with 1 ms steps."""
         if u_q15.shape != (P,):
             raise ValueError(f"u_q15 shape {u_q15.shape}, expected ({P},)")
 
-        # Two uint16 per AXI word (HLS packed array)
         lines = [f"jw $ax {SAM_Q:#x} {int(q) & 0xFFFF}"]
         for i in range((P + 1) // 2):
             lo = int(u_q15[2 * i]) & 0xFFFF
@@ -112,6 +137,7 @@ class VivadoSession:
             word = lo | (hi << 16)
             lines.append(f"jw $ax {SAM_U0 + 4 * i:#x} {word:#x}")
 
+        # ap_start, then poll ap_done (bit 1) every 1 ms up to max (poll_ms)
         lines += [
             f"jw $ax {SAM_CTRL:#x} 0x1",
             "set _t 0",
@@ -119,11 +145,10 @@ class VivadoSession:
                 f"while {{($_t < {int(poll_ms)}) && "
                 f"(([jr $ax {SAM_CTRL:#x}] & 0x2) == 0)}} {{ after 1; incr _t }}"
             ),
-            f'puts "CTRL_VAL [jr $ax {SAM_CTRL:#x}]"',
+            f'puts "CTRL_VAL [jr $ax {SAM_CTRL:#x}] POLL_MS $_t"',
             "puts __KAEM_DONE__",
             "flush stdout",
         ]
-
         with self._lock:
             return self._run("\n".join(lines) + "\n", wait_token="__KAEM_DONE__", timeout=60.0)
 
@@ -139,33 +164,45 @@ class VivadoSession:
             self.proc.kill()
 
 
-@dataclass
-class FpgaConfig:
-    port: str = "/dev/ttyUSB0"
-    baud: int = DEFAULT_BAUD
-    timeout: float = 30.0
-    poll_ms: int = 2000
-    vivado: str = VIVADO
+_vivado: VivadoSession | None = None
+_uart: UartSession | None = None
+_uart_key: tuple[str, int] | None = None
 
 
-_session: VivadoSession | None = None
-
-
-def get_session(cfg: FpgaConfig) -> VivadoSession:
-    global _session
-    if _session is None:
-        print("Opening Vivado JTAG session...", flush=True)
-        _session = VivadoSession(vivado=cfg.vivado)
+def get_vivado(cfg: FpgaConfig) -> VivadoSession:
+    global _vivado
+    if _vivado is None:
+        print("Opening Vivado JTAG session", flush=True)
+        _vivado = VivadoSession(vivado=cfg.vivado)
         print("Vivado session ready.", flush=True)
 
-    return _session
+    return _vivado
+
+
+def get_uart(cfg: FpgaConfig) -> UartSession:
+    global _uart, _uart_key
+    key = (cfg.port, cfg.baud)
+    if _uart is None or _uart_key != key:
+        if _uart is not None:
+            _uart.close()
+
+        print(f"Opening UART {cfg.port} @ {cfg.baud}", flush=True)
+        _uart = UartSession(cfg.port, cfg.baud, cfg.timeout)
+        _uart_key = key
+
+    return _uart
 
 
 def close_session() -> None:
-    global _session
-    if _session is not None:
-        _session.close()
-        _session = None
+    global _vivado, _uart, _uart_key
+    if _uart is not None:
+        _uart.close()
+        _uart = None
+        _uart_key = None
+
+    if _vivado is not None:
+        _vivado.close()
+        _vivado = None
 
 
 def generate(
@@ -174,7 +211,7 @@ def generate(
     cfg: FpgaConfig | None = None,
 ) -> np.ndarray:
     """
-    Run one sample on the board.
+    One sample thru board.
 
     q: mixture component in [0, Q)
     u: length-P vector in [0, 1]
@@ -184,16 +221,18 @@ def generate(
     u = np.asarray(u, dtype=np.float64).reshape(-1)
     if u.shape != (P,):
         raise ValueError(f"u shape {u.shape}, expected ({P},)")
+
     if not (0 <= int(q) < Q):
         raise ValueError(f"q={q} out of range [0, {Q})")
 
     u_q15 = float_to_q15(u)
-    sess = get_session(cfg)
+    viv = get_vivado(cfg)
+    uart = get_uart(cfg)
 
     with ThreadPoolExecutor(max_workers=1) as pool:
-        fut = pool.submit(read_uart, cfg.port, cfg.baud, N_BYTES, cfg.timeout)
-        time.sleep(0.05)  # arm UART before ap_start
-        sess.start_sampler(int(q), u_q15, poll_ms=cfg.poll_ms)
+        fut = pool.submit(uart.read_exact, N_BYTES, cfg.timeout)
+        time.sleep(0.02)
+        viv.start_sampler(int(q), u_q15, poll_ms=cfg.poll_ms)
         data = fut.result(timeout=cfg.timeout + 5)
 
     if len(data) != N_BYTES:

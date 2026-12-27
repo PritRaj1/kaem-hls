@@ -85,7 +85,7 @@ output wire done;
 
   axis2uart #(
     .CLK_HZ(100000000),
-    .BAUD(921600),
+    .BAUD(1500000),
     .NBEATS(12288)
   ) inst (
     .aclk(aclk),

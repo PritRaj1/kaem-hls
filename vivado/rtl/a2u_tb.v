@@ -2,7 +2,7 @@
 
 module tb_axis2uart;
   localparam CLK_HZ = 100000000;
-  localparam BAUD = 2000000;
+  localparam BAUD = 1500000;
   localparam NBEATS = 1;
   localparam DIV = CLK_HZ / BAUD;
 

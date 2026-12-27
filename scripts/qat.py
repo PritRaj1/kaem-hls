@@ -23,11 +23,11 @@ from kaem_hls import (
     unwrap_quant,
 )
 
-STEPS = 5000
-BATCH = 32
+STEPS = 10000
+BATCH = 64
 LR = 1e-5
-LOG_EVERY = 200
-PLOT_EVERY = 1000
+LOG_EVERY = 100
+PLOT_EVERY = 500
 
 
 def _read_input_scale(quant_gen: QuantGEN) -> float:
@@ -67,6 +67,7 @@ def main() -> None:
 
     student.train()
     opt = torch.optim.Adam(student.parameters(), lr=LR)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=STEPS, eta_min=1e-7)
 
     print()
     print(f"QAT distill: steps={STEPS} batch={BATCH} lr={LR} device={device}")
@@ -80,9 +81,10 @@ def main() -> None:
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
+        sched.step()
 
         if step % LOG_EVERY == 0 or step == 1:
-            print(f"  step {step:5d}  mse={float(loss):.6e}")
+            print(f"  step {step:5d}  mse={float(loss.detach().item()):.6e}")
 
         if step % PLOT_EVERY == 0 or step == STEPS:
             student.eval()

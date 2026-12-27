@@ -1,6 +1,6 @@
 module axis2uart #(
     parameter CLK_HZ = 100000000,  // 100 MHz clk_wiz_out
-    parameter BAUD   = 2000000,
+    parameter BAUD   = 1500000,
     parameter NBEATS = 12288       // AXIS beats = pixels (3*64*64)
 ) (
     input  wire        aclk,

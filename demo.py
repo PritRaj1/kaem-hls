@@ -29,22 +29,34 @@ def load_pdf() -> tuple[np.ndarray | None, np.ndarray | None, np.ndarray | None]
 
 
 def z_from_u(lut: np.ndarray, q: int, p: int, u: float) -> float:
-    row = lut[q, p]
+    """z = F^{-1}(u) via linear interp on the inverse-CDF LUT."""
+    row = lut[q, p].astype(np.float64)
     L = row.shape[0]
-    idx = int(np.clip(round(float(u) * (L - 1)), 0, L - 1))
-    return float(row[idx])
+    if L == 1:
+        return float(row[0])
+
+    uu = np.linspace(0.0, 1.0, L)  # LUT was built on u = linspace(0, 1, L)
+    return float(np.interp(float(u), uu, row))
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="KAEM on FPGA")
     ap.add_argument("--port", default="/dev/ttyUSB0")
-    ap.add_argument("--baud", type=int, default=2000000)
+    ap.add_argument("--baud", type=int, default=1_500_000)
     ap.add_argument("--timeout", type=float, default=30.0)
-    ap.add_argument("--poll-ms", type=int, default=2000)
-    ap.add_argument("--q0", type=int, default=0)
-    ap.add_argument("--p0", type=int, default=0)
+    ap.add_argument(
+        "--poll-ms",
+        type=int,
+        default=2000,
+        help="Max ms to wait for ap_done (poll every 1 ms until this)",
+    )
     ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--debounce-ms", type=int, default=250)
+    ap.add_argument(
+        "--debounce-ms",
+        type=int,
+        default=120,
+        help="Wait this long after last slider move before FPGA re-run",
+    )
     args = ap.parse_args()
 
     cfg = FpgaConfig(
@@ -56,13 +68,15 @@ def main() -> None:
     atexit.register(close_session)
 
     pdf_z, pdf, lut = load_pdf()
+    span = lut.max(axis=-1) - lut.min(axis=-1)
+    q0, p0 = map(int, np.argwhere(span > 1.0)[0])
     if pdf_z is None:
-        print(f"Missing {RUN_DIR}/pdf_z.npy or pdf.npy - density plot disabled")
+        print(f"Missing {RUN_DIR}/pdf_z.npy or pdf.npy for density plot")
 
     rng = np.random.default_rng(args.seed)
     state = {
-        "q": int(np.clip(args.q0, 0, Q - 1)),
-        "p": int(np.clip(args.p0, 0, P - 1)),
+        "q": int(np.clip(q0, 0, Q - 1)),
+        "p": int(np.clip(p0, 0, P - 1)),
         "u_vec": rng.random(P).astype(np.float64),
         "busy": False,
         "img": np.zeros((64, 64, 3), dtype=np.float32),
@@ -77,8 +91,7 @@ def main() -> None:
     ax_img.axis("off")
 
     (pdf_line,) = ax_pdf.plot([], [], color="C0", lw=2.0, label="KAN density")
-    ax_pdf.fill_between([], [], color="C0", alpha=0.30, label="_nolegend_")
-    z_line = ax_pdf.axvline(0.0, color="C1", lw=2.0, label="z(u)")
+    z_line = ax_pdf.axvline(0.0, color="C3", lw=2.0, label="z(u)")
     ax_pdf.set_xlabel("z")
     ax_pdf.set_ylabel("PDF")
     ax_pdf.set_ylim(bottom=0.0)
@@ -86,7 +99,7 @@ def main() -> None:
     ax_pdf.legend(loc="upper right", fontsize=8)
     ax_pdf.set_title("density")
 
-    fill_poly = {"artist": None}
+    fill_poly: dict = {"artist": None}
     status = fig.text(0.5, 0.95, "Opening FPGA", ha="center", fontsize=10)
 
     ax_q = fig.add_axes([0.12, 0.16, 0.76, 0.03])
@@ -120,17 +133,18 @@ def main() -> None:
         if lut is not None:
             z_star = z_from_u(lut, q, p, u)
             z_line.set_xdata([z_star, z_star])
-            ax_pdf.set_title(f"density  q={q}  p={p}  u={u:.3f} → z={z_star:.3f}")
+            ax_pdf.set_title(f"density  q={q}  p={p}  u={u:.3f} -> z={z_star:.3f}")
+
         else:
             ax_pdf.set_title(f"density  q={q}  p={p}  u={u:.3f}")
 
         ax_pdf.relim()
         ax_pdf.autoscale_view(scalex=True, scaley=True)
-        ax_pdf.set_ylim(bottom=0.0)
         ymax = float(np.max(pdf_qp)) if pdf_qp.size else 1.0
         ax_pdf.set_ylim(0.0, max(ymax * 1.15, 1e-6))
 
     def run_once() -> None:
+        """Debounced FPGA frame."""
         if state["busy"]:
             return
 
@@ -141,11 +155,11 @@ def main() -> None:
         update_pdf_panel()
 
         set_status(
-            f"q={state['q']}  p={state['p']}  u={state['u_vec'][state['p']]:.3f}  |  running"
+            f"q={state['q']}  p={state['p']}  u={state['u_vec'][state['p']]:.3f}  |  running…"
         )
-
         fig.canvas.draw_idle()
         fig.canvas.flush_events()
+
         t0 = time.perf_counter()
         try:
             img = generate(state["q"], state["u_vec"], cfg=cfg)
@@ -201,7 +215,7 @@ def main() -> None:
     s_u.on_changed(on_u)
 
     update_pdf_panel()
-    run_once()
+    run_once()  # opens Vivado + UART once
     plt.show()
     close_session()
 

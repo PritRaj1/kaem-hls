@@ -66,19 +66,6 @@ vivado /tmp/finn_dev_$USER/vivado_stitch_proj_*/finn_vivado_stitch_proj.xpr
 uv run python demo.py --port /dev/ttyUSB0 # update with open serial port
 ```
 
+<p align="center"> <img src="images/demo.gif" alt="Live FPGA generation demo" width="800"> </p>
 
-https://github.com/user-attachments/assets/67be1257-d0d7-4fae-8473-3a23eb3aad61
-
-
-<p align="center">
-  <em>
-    WORK IN PROGRESS: Crappy, compressed video of severely undertrained
-    KAEM CelebA model on FPGA. GUI from
-    <a href="./demo.py">demo.py</a>: <code>q</code> selects mixture component,
-    <code>p</code> selects which dim/latent density to vary, and <code>u</code>
-    slider varies this dim's uniform noise input into the inverse transform
-    sampling LUT, which interpolates the sample between different quantiles
-    of the latent density (todo: convey this better). Low-latency FPGA
-    generation enables a high sample refresh rate here.
-  </em>
-</p>
+<p align="center"> <em> Work in progress: Live demo of an undertrained KAEM CelebA model running on FPGA. The GUI (<a href="./demo.py">demo.py</a>) lets you interactively explore the latent mixture model: press <code>q</code> to select a mixture component, <code>p</code> to select a latent dimension, and adjust the <code>u</code> slider to vary its uniform noise input to the inverse-transform sampling LUT. This effectively moves the generated sample across quantiles of the selected latent density. Low-latency FPGA inference enables a high sample refresh rate. </em> </p>
