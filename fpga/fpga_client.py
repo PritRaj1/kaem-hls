@@ -23,7 +23,7 @@ HEIGHT = 64
 CHANNELS = 3
 N_BEATS = WIDTH * HEIGHT * CHANNELS
 N_BYTES = N_BEATS * 4
-DEFAULT_BAUD = 921600
+DEFAULT_BAUD = 2000000
 VIVADO = "vivado"
 
 SESSION_TCL = Path(__file__).with_name("session.tcl")
