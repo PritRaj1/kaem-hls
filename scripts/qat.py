@@ -25,7 +25,7 @@ from kaem_hls import (
 
 STEPS = 10000
 BATCH = 64
-LR = 1e-5
+LR = 1e-6
 LOG_EVERY = 100
 PLOT_EVERY = 500
 

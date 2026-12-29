@@ -572,7 +572,7 @@
       },
       "sampler_top_0": {
         "vlnv": "xilinx.com:hls:sampler_top:1.0",
-        "ip_revision": "2114935151",
+        "ip_revision": "2114936556",
         "xci_name": "design_1_sampler_top_0_1",
         "xci_path": "ip/design_1_sampler_top_0_1/design_1_sampler_top_0_1.xci",
         "inst_hier_path": "sampler_top_0",
@@ -632,8 +632,8 @@
           "blk_mem_gen_0/clka",
           "axi_smc/aclk",
           "jtag_axi_0/aclk",
-          "sampler_top_0/ap_clk",
-          "axis2uart_0/aclk"
+          "axis2uart_0/aclk",
+          "sampler_top_0/ap_clk"
         ]
       },
       "clk_wiz_locked": {
@@ -655,8 +655,8 @@
           "kaem_gen_wrapper_0/ap_rst_n",
           "jtag_axi_0/aresetn",
           "axi_smc/aresetn",
-          "sampler_top_0/ap_rst_n",
-          "axis2uart_0/aresetn"
+          "axis2uart_0/aresetn",
+          "sampler_top_0/ap_rst_n"
         ]
       },
       "sampler_top_0_lut_address0": {

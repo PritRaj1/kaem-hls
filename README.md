@@ -66,6 +66,5 @@ vivado /tmp/finn_dev_$USER/vivado_stitch_proj_*/finn_vivado_stitch_proj.xpr
 uv run python demo.py --port /dev/ttyUSB0 # update with open serial port
 ```
 
-<p align="center"> <img src="images/demo.gif" alt="Live FPGA generation demo" width="800"> </p>
-
+<p align="center"> <video src="images/demo.mp4" alt="Live FPGA generation demo" width="600"> </p>
 <p align="center"> <em> Work in progress: Live demo of an undertrained KAEM CelebA model running on FPGA. The GUI (<a href="./demo.py">demo.py</a>) lets you tune the latent prior sample: <code>q</code> to select a mixture component, <code>p</code> to select a latent dim, and <code>u</code> to vary the uniform noise input to the inverse-transform sampling LUT. This effectively moves the generated sample across quantiles of the selected latent density. Low-latency FPGA inference enables a high sample refresh rate. </em> </p>
