@@ -18,6 +18,7 @@ create_clock -period 20.000 -name clk_50MHz [get_ports clk_50MHz]
 # Reset (kit: rst_n oon D26, active low)
 set_property PACKAGE_PIN D26 [get_ports reset_rtl_0]
 set_property IOSTANDARD LVCMOS33 [get_ports reset_rtl_0]
+set_property PULLUP true [get_ports reset_rtl_0]
 
 # USB-UART (CH340)
 set_property PACKAGE_PIN C22 [get_ports txd]

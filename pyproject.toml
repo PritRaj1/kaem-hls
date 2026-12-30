@@ -46,6 +46,11 @@ pythonpath = [
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
+[dependency-groups]
+dev = [
+    "tclint>=0.9.0",
+]
+
 [tool.setuptools.packages.find]
 include = ["kaem_hls"]
 

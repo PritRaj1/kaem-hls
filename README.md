@@ -28,17 +28,49 @@ export KAEM_XILINX_USER=$HOME/.Xilinx
 
 ```bash
 uv sync
-mkdir -p data
+mkdir -p dat:> [!WARNING]
+> a
 cp -r /$PATH_TO/thermo-ebms/runs/kaem_celeb_a data/ # Edit
 ```
 
-## Create files for HLS
+## Run
 
 ```bash
-uv run python main.py
+uv run python main.py                  # software/host: LUT prep + QAT + FINN prep
+uv run python main.py --hls            # + Vitis sampler
+uv run python main.py --bitstream      # + Vivado synth/impl/bit
+uv run python main.py --program        # + program FPGA
+uv run python main.py --all            # everything
 ```
 
-## Vitis
+Help:
+
+```
+usage: main.py [-h] [--hls] [--bitstream] [--program] [--all] [--skip-host]
+
+KAEM-HLS (README flow)
+
+options:
+  -h, --help   show this help message and exit
+  --hls        Vitis HLS sampler
+  --bitstream  Vivado: stitch shell + design_1_wrapper + bitgen
+  --program    Program FPGA
+  --all        Host + HLS + bitstream + program
+  --skip-host  Skip Python/FINN
+```
+
+## Run demo
+
+```bash
+uv run python demo.py --port /dev/ttyUSB0 # update with open serial port
+```
+
+<https://github.com/user-attachments/assets/6f40453e-61c6-48e4-9f86-cdcc11a430a8>
+<p align="center"> <em> Work in progress: undertrained KAEM CelebA model running on FPGA. The GUI (<a href="./demo.py">demo.py</a>) lets you tune the latent prior sample: <code>q</code> to select a mixture component, <code>p</code> to select a latent dim, and <code>u</code> to vary the uniform noise input to the inverse-transform sampling LUT. This effectively moves the generated sample across quantiles of the selected latent density. Low-latency FPGA inference enables a high sample refresh rate.</em> </p>
+
+## [OPTIONAL:] Manual HLS and Rewiring
+
+### Vitis
 
 Run synthesis in Vitis HLS to produce the latent prior sampler:
 
@@ -46,7 +78,7 @@ Run synthesis in Vitis HLS to produce the latent prior sampler:
 vitis-run --mode hls --tcl vivado/hls/sampler.tcl
 ```
 
-## Vivado
+### Vivado
 
 ```bash
 vivado /tmp/finn_dev_$USER/vivado_stitch_proj_*/finn_vivado_stitch_proj.xpr
@@ -59,12 +91,3 @@ vivado /tmp/finn_dev_$USER/vivado_stitch_proj_*/finn_vivado_stitch_proj.xpr
 5. `Run Implementation`
 6. `Generate bitstream`
 7. `Program board`
-
-## Run demo
-
-```bash
-uv run python demo.py --port /dev/ttyUSB0 # update with open serial port
-```
-
-https://github.com/user-attachments/assets/6f40453e-61c6-48e4-9f86-cdcc11a430a8
-<p align="center"> <em> Work in progress: undertrained KAEM CelebA model running on FPGA. The GUI (<a href="./demo.py">demo.py</a>) lets you tune the latent prior sample: <code>q</code> to select a mixture component, <code>p</code> to select a latent dim, and <code>u</code> to vary the uniform noise input to the inverse-transform sampling LUT. This effectively moves the generated sample across quantiles of the selected latent density. Low-latency FPGA inference enables a high sample refresh rate.</em> </p>

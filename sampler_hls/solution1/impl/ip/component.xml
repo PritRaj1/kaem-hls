@@ -1630,8 +1630,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Sampler_top</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114936556</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-12-28T16:36:36Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114939428</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-12-30T16:28:42Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
